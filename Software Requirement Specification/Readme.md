@@ -130,53 +130,21 @@ Example (TC-12): 3 nights × 1,000 EGP, service 12%, tax 14% → Subtotal **3,00
 
 ## 🖼 Diagrams
 
-### Use Case Diagram
-![Use Case Diagram](Diagrams/Use%20Case%20Diagram.png)
+Click any link to open the diagram image.
 
-### Activity Diagram — Make Reservation
-![Activity Diagram](Diagrams/Activity%20Diagram.png)
-
-### Technical Architecture
-![Architecture Diagram](Diagrams/Architecture%20Diagram.png)
-
-### Class Diagram
-![Class Diagram](Diagrams/Class%20Diagram.drawio.png)
-
-### Entity-Relationship (ER) Diagram
-![ER Diagram](Diagrams/ER%20Diagram.drawio.png)
-
-### State Diagram (Reservation, Room, Invoice, Account lifecycles)
-![State Diagram](Diagrams/State%20Diagram.drawio.png)
-
-### Sequence Diagrams
-
-| Figure | Scenario | Diagram |
-|---|---|---|
-| 7.3 | Login | [Sequence Diagram 1](Diagrams/Sequence%20Diagram%201.png) |
-| 7.4 | Make Reservation | [Sequence Diagram 2](Diagrams/Sequence%20Diagram%202.png) |
-| 7.5 | Cancel Reservation | [Sequence Diagram 3](Diagrams/Sequence%20Diagram%203.png) |
-| 7.6 | Check-in | [Sequence Diagram 4](Diagrams/Sequence%20Diagram%204.png) |
-| 7.7 | Check-out, Billing and Payment | [Sequence Diagram 5](Diagrams/Sequence%20Diagram%205.png) |
-
-<details>
-<summary>Show all sequence diagrams</summary>
-
-**Login (Fig. 7.3)**
-![Sequence Diagram 1](Diagrams/Sequence%20Diagram%201.png)
-
-**Make Reservation (Fig. 7.4)**
-![Sequence Diagram 2](Diagrams/Sequence%20Diagram%202.png)
-
-**Cancel Reservation (Fig. 7.5)**
-![Sequence Diagram 3](Diagrams/Sequence%20Diagram%203.png)
-
-**Check-in (Fig. 7.6)**
-![Sequence Diagram 4](Diagrams/Sequence%20Diagram%204.png)
-
-**Check-out (Fig. 7.7)**
-![Sequence Diagram 5](Diagrams/Sequence%20Diagram%205.png)
-
-</details>
+| # | Diagram | SRS Figure | Link |
+|---|---|---|---|
+| 1 | Use Case Diagram | Fig. 7.1 | [Open](Diagrams/Use%20Case%20Diagram.png) |
+| 2 | Activity Diagram — Make Reservation | Fig. 7.2 | [Open](Diagrams/Activity%20Diagram.png) |
+| 3 | Sequence Diagram — Login | Fig. 7.3 | [Open](Diagrams/Sequence%20Diagram%201.png) |
+| 4 | Sequence Diagram — Make Reservation | Fig. 7.4 | [Open](Diagrams/Sequence%20Diagram%202.png) |
+| 5 | Sequence Diagram — Cancel Reservation | Fig. 7.5 | [Open](Diagrams/Sequence%20Diagram%203.png) |
+| 6 | Sequence Diagram — Check-in | Fig. 7.6 | [Open](Diagrams/Sequence%20Diagram%204.png) |
+| 7 | Sequence Diagram — Check-out, Billing and Payment | Fig. 7.7 | [Open](Diagrams/Sequence%20Diagram%205.png) |
+| 8 | Technical Architecture | Fig. 9.1 | [Open](Diagrams/Architecture%20Diagram.png) |
+| 9 | Class Diagram | Fig. 9.2 | [Open](Diagrams/Class%20Diagram.drawio.png) |
+| 10 | Entity-Relationship (ER) Diagram | Fig. 9.3 | [Open](Diagrams/ER%20Diagram.drawio.png) |
+| 11 | State Diagram (Reservation, Room, Invoice, Account) | Section 9.5 | [Open](Diagrams/State%20Diagram.drawio.png) |
 
 ---
 
@@ -240,7 +208,8 @@ Hotel-Management-System/
 | محمود محمد فوزي | 24300014 | Computer Science | C3 |
 | عبدالله عمر ابراهيم | 202203920 | Information Systems | C6 |
 
-**Under the supervision of:** Dr. Nagwa Yaseen · Eng. معتز ابراهيم
+**Under the supervision of:** Dr. Nagwa Yaseen 
+· Eng. Moataz Ibrahim
 
 ---
 
