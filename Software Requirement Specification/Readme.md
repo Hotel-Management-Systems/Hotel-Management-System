@@ -32,7 +32,7 @@ This folder contains the full **Software Requirements Specification (SRS)** of t
 
 | Document | Description |
 |---|---|
-| [**SRS v3.1 (Final)**](Hotel_Management_System_SRS_v3_1 final.pdf) | Final version after supervisor review. Adds Assumptions (A-1 to A-11), Limitations (L-1 to L-14) and Constraints (C-1 to C-9). **Use this one.** |
+| [**SRS v3.1 (Final)**](Hotel_Management_System_SRS_v3_1%20final.pdf) | Final version after supervisor review. Adds Assumptions (A-1 to A-11), Limitations (L-1 to L-14) and Constraints (C-1 to C-9). **Use this one.** |
 | [SRS v2.0](Hotel%20Management%20System%20SRS%20v2.0.pdf) | Complete revision fitted to a 3-week implementation. Kept for history. |
 | [Diagrams folder](Diagrams/) | All UML and design diagrams used in the SRS (PNG). |
 
@@ -180,7 +180,7 @@ Hotel-Management-System/
     │   ├── State Diagram.drawio.png
     │   └── Use Case Diagram.png
     ├── Hotel Management System SRS v2.0.pdf
-    ├── Hotel_Management_System_SRS_v3_0 final.pdf
+    ├── Hotel_Management_System_SRS_v3_1 final.pdf
     └── Readme.md
 ```
 
@@ -208,8 +208,7 @@ Hotel-Management-System/
 | محمود محمد فوزي | 24300014 | Computer Science | C3 |
 | عبدالله عمر ابراهيم | 202203920 | Information Systems | C6 |
 
-**Under the supervision of:** Dr. Nagwa Yaseen 
-· Eng. Moataz Ibrahim
+**Under the supervision of:** Dr. Nagwa Yaseen · Eng. Moataz Ibrahim
 
 ---
 
