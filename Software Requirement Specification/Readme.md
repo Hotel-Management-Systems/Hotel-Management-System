@@ -1,13 +1,23 @@
-# 🏨 Hotel Management System (HMS) — Software Requirements Specification
+<div align="center">
 
-> **Web App Development Project** · October 6 University · Faculty of Information Systems and Computer Science
+<img src="../Implementation/Pictures/logo.png" alt="Aurelia Grand Hotel logo" width="200">
+
+# 🏨 Aurelia Grand Hotel
+
+### Hotel Management System (HMS) — Software Requirements Specification
+
+**Web App Development Project** · October 6 University · Faculty of Information Systems and Computer Science
+
+</div>
+
+---
 
 This folder contains the full **Software Requirements Specification (SRS)** of the Hotel Management System: a web application that lets a hotel manage rooms, reservations, guests, billing and a revenue report through a browser. The document follows the **IEEE Std 830-1998** structure and the Web Engineering activities of the course (communication, planning, modeling, construction, deployment).
 
-![Version](https://img.shields.io/badge/SRS-v3.0%20Final-blue)
+![Version](https://img.shields.io/badge/SRS-v3.1%20Final-blue)
 ![Requirements](https://img.shields.io/badge/Functional%20Requirements-38-green)
 ![Use Cases](https://img.shields.io/badge/Use%20Cases-16-orange)
-![Stack](https://img.shields.io/badge/Stack-PHP%20%7C%20MySQL%20%7C%20HTML%2FCSS%2FJS-purple)
+![Stack](https://img.shields.io/badge/Stack-Django%20%7C%20MySQL%20%7C%20HTML%2FCSS%2FJS-purple)
 
 ---
 
@@ -121,10 +131,10 @@ Example (TC-12): 3 nights × 1,000 EGP, service 12%, tax 14% → Subtotal **3,00
 | Layer | Technology |
 |---|---|
 | **Client** | HTML5, CSS3 (Flexbox/Grid), JavaScript — responsive from 360 px |
-| **Server** | Apache, PHP 8.x |
+| **Server** | Python 3.12, Django 5.2 LTS |
 | **Database** | MySQL 8.x / MariaDB (InnoDB, transactions and row locks) |
-| **Security** | `password_hash`, PDO prepared statements, CSRF tokens, HttpOnly sessions, RBAC, OWASP Top 10 checklist |
-| **Tools** | Git, XAMPP, phpMyAdmin |
+| **Security** | Django PBKDF2 password hashing, Django ORM (parameterized queries), CSRF tokens, HttpOnly sessions, RBAC, OWASP Top 10 checklist |
+| **Tools** | Git, XAMPP (MariaDB), phpMyAdmin |
 
 ---
 
@@ -166,6 +176,11 @@ Work is split into three parallel tracks every week: **(A)** accounts, rooms and
 
 ```text
 Hotel-Management-System/
+├── Implementation/
+│   ├── HMS/
+│   ├── Pictures/
+│   └── Readme.md
+├── README.md
 └── Software Requirement Specification/
     ├── Diagrams/
     │   ├── Activity Diagram.png
@@ -193,6 +208,7 @@ Hotel-Management-System/
 | 1.0 | — | First submission SRS for the first project discussion. |
 | 2.0 | 2026-12-07 | Complete revision fitted to a 3-week implementation: 38 functional requirements, business rules BR-1 to BR-14, measurable non-functional requirements, external interfaces, 16 use cases, corrected data model, test plan and risks. |
 | 3.0 | 2026-12-10 | Final version after supervisor review. Added Assumptions (A-1 to A-11), Limitations (L-1 to L-14) and Constraints (C-1 to C-9). Business Rules moved to Section 2.7 (rules unchanged). |
+| 3.1 | 2026-12-10 | Backend changed from PHP to Python 3.12 with Django 5.2 LTS (MySQL/MariaDB kept). Updated the related constraints, assumptions, non-functional requirements, sections and Figure 9.1. |
 
 ---
 
