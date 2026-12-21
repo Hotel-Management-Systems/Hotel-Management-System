@@ -80,7 +80,8 @@ Then follow the [setup steps](Implementation/Readme.md#getting-started) in the i
 | محمود محمد فوزي | Computer Science |
 | عبدالله عمر ابراهيم | Information Systems |
 
-**Supervision:** Dr. Nagwa Yaseen · Eng. Moataz Ibrahim
+**Supervision:** Dr. Nagwa Yaseen 
+· Eng. Moataz Ibrahim
 
 ---
 
