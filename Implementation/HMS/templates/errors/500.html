@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}500 - Server Error | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="hms-card p-5 mx-auto" style="max-width: 560px;">
+    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+    <h1 class="display-5 fw-bold">Something Went Wrong</h1>
+    <p class="text-muted mb-4">An unexpected error occurred. Our team has logged the issue and is looking into it.</p>
+    <a href="{% url 'home' %}" class="btn btn-gold">Return Home</a>
+  </div>
+</div>
+{% endblock %}

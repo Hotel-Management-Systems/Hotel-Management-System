@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Room Types | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Room Types</h1>
+      <p class="text-muted mb-0">Add, edit, or deactivate room categories (FR-15, FR-18)</p>
+    </div>
+    <a href="{% url 'admin_room_type_add' %}" class="btn btn-gold"><i class="fas fa-plus me-1"></i>Add Room Type</a>
+  </div>
+
+  <div class="hms-card p-3 p-md-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Room Type</th>
+            <th>Capacity</th>
+            <th>Base Price</th>
+            <th>Rooms</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rt in room_types %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img src="{{ rt.cover_image_url }}" alt="{{ rt.name }}" width="64" height="44" class="rounded object-fit-cover">
+                <div>
+                  <div class="fw-bold">{{ rt.name }}</div>
+                  <small class="text-muted">{{ rt.description|truncatewords:8 }}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ rt.capacity }} Guest{{ rt.capacity|pluralize }}</td>
+            <td class="fw-semibold">{{ rt.base_price }} EGP</td>
+            <td>{{ rt.total_rooms }}</td>
+            <td>
+              {% if rt.is_active %}
+                <span class="status-badge status-active">Active</span>
+              {% else %}
+                <span class="status-badge status-disabled">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <a href="{% url 'admin_room_type_edit' rt.id %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form method="post" action="{% url 'admin_room_type_toggle' rt.id %}" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="delete">
+                  <button type="submit" class="btn btn-sm {% if rt.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+                    {% if rt.is_active %}Deactivate{% else %}Activate{% endif %}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

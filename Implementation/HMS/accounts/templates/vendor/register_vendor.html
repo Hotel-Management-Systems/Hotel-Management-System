@@ -1,0 +1,61 @@
+<!--accounts/templates/vendor/register_vendor.html-->
+{% extends "utils/base.html" %}
+{% load static %}
+{% block start %}
+<link rel="stylesheet" href="{% static 'home/css/forms.css' %}">
+
+<div class="container auth-vertical-center">
+  <div class="auth-card fade-in-up">
+    <div class="mb-4">
+      <i class="fas fa-store" style="font-size: 3rem; color: var(--primary-color);"></i>
+    </div>
+    <h2 class="auth-title">Vendor Registration</h2>
+    <form method="POST" autocomplete="off" class="modern-auth-form">
+      {% csrf_token %}
+      <div class="row g-2">
+        <div class="col-md-6 form-group">
+          <label for="vendorRegFirstName"><i class="fas fa-user"></i> First Name</label>
+          <input type="text" id="vendorRegFirstName" name="first_name" required>
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="vendorRegLastName"><i class="fas fa-user"></i> Last Name</label>
+          <input type="text" id="vendorRegLastName" name="last_name" required>
+        </div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6 form-group">
+          <label for="vendorRegUsername"><i class="fas fa-user-circle"></i> Username</label>
+          <input type="text" id="vendorRegUsername" name="username" required autocomplete="off">
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="vendorRegPhone"><i class="fas fa-phone"></i> Phone Number</label>
+          <input type="text" id="vendorRegPhone" name="phone_number" required>
+        </div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6 form-group">
+          <label for="vendorRegBusiness"><i class="fas fa-briefcase"></i> Business Name</label>
+          <input type="text" id="vendorRegBusiness" name="business_name" required>
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="vendorRegEmail"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="vendorRegEmail" name="email" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="vendorRegPassword"><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="vendorRegPassword" name="password" required>
+      </div>
+      <button type="submit" class="btn-primary-custom auth-btn">Register</button>
+    </form>
+    <hr>
+    <div class="mt-3">
+      <span class="text-muted">Already a vendor?</span>
+      <a href="{% url 'login_vendor' %}" class="auth-link">Vendor Login</a>
+    </div>
+    <div class="mt-2">
+      <a href="{% url 'register' %}" class="auth-link">User Registration</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

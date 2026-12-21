@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ reservation.reservation_no }} | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Reservation {{ reservation.reservation_no }}</h1>
+      <span class="status-badge status-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
+      <span class="badge bg-secondary ms-1 text-uppercase">{{ reservation.get_source_display }}</span>
+    </div>
+    <a href="{% url 'reception_reservations' %}" class="btn btn-outline-secondary">Back to List</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="hms-card p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Guest &amp; Stay Details</h2>
+        <div class="row g-2 small">
+          <div class="col-sm-6"><span class="text-muted">Guest:</span> <strong>{{ reservation.guest.full_name }}</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Phone:</span> <strong>{{ reservation.guest.phone }}</strong></div>
+          <div class="col-sm-6"><span class="text-muted">ID / Passport:</span> <strong>{{ reservation.guest.id_number|default:"Not recorded" }}</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Room:</span> <strong>Room {{ reservation.room.room_number }} ({{ reservation.room.room_type.name }})</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Check-in:</span> <strong>{{ reservation.check_in|date:"d/m/Y" }}</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Check-out:</span> <strong>{{ reservation.check_out|date:"d/m/Y" }}</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Rate Snapshot:</span> <strong>{{ reservation.price_per_night }} EGP / night</strong></div>
+          <div class="col-sm-6"><span class="text-muted">Guests:</span> <strong>{{ reservation.num_guests }}</strong></div>
+        </div>
+      </div>
+
+      <!-- الرسوم الإضافية -->
+      <div class="hms-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold mb-0">Extra Charges</h2>
+          {% if reservation.status == 'confirmed' or reservation.status == 'checked_in' %}
+            <a href="{% url 'add_charge' reservation.reservation_no %}" class="btn btn-sm btn-outline-gold"><i class="fas fa-plus me-1"></i>Add Charge</a>
+          {% endif %}
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th class="text-end">Total</th></tr></thead>
+            <tbody>
+              {% for c in charges %}
+              <tr>
+                <td>{{ c.description }}</td>
+                <td>{{ c.quantity }}</td>
+                <td>{{ c.unit_price }} EGP</td>
+                <td class="text-end fw-semibold">{{ c.line_total }} EGP</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="text-center text-muted py-3">No extra charges recorded.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- إجراءات الاستقبال: تشيك إن، فاتورة، تشيك أوت -->
+    <div class="col-lg-5">
+      {% if reservation.status == 'confirmed' %}
+        <div class="hms-card p-4 mb-4">
+          <h2 class="h5 fw-bold mb-3">Check-In Guest</h2>
+          <form method="post" action="{% url 'check_in_reservation' reservation.reservation_no %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="{{ check_in_form.id_number.id_for_label }}" class="form-label">National ID / Passport Number</label>
+              <input type="text" name="id_number" id="{{ check_in_form.id_number.id_for_label }}" value="{{ reservation.guest.id_number }}" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-gold w-100">Complete Check-In</button>
+          </form>
+        </div>
+      {% endif %}
+
+      {% if invoice %}
+        <div class="hms-card p-4 mb-4">
+          <h2 class="h5 fw-bold mb-3">Invoice Summary ({{ invoice.invoice_no }})</h2>
+          <div class="d-flex justify-content-between small mb-1"><span>Total:</span><strong>{{ invoice.total }} EGP</strong></div>
+          <div class="d-flex justify-content-between small mb-1"><span>Paid:</span><strong>{{ invoice.paid_amount }} EGP</strong></div>
+          <div class="d-flex justify-content-between mb-3"><span>Remaining Balance:</span><strong class="text-danger">{{ invoice.balance }} EGP</strong></div>
+          <a href="{% url 'invoice_detail' invoice.invoice_no %}" class="btn btn-outline-gold w-100 mb-2">Open Printable Invoice &amp; Pay</a>
+
+          {% if reservation.status == 'checked_in' %}
+            <form method="post" action="{% url 'check_out_reservation' reservation.reservation_no %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-primary w-100">Complete Check-Out</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

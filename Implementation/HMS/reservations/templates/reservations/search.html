@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Search Available Rooms | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 class="display-6 fw-bold mb-1">Find Your Ideal Room</h1>
+  <p class="text-muted mb-4">Real-time room availability with transparent EGP pricing</p>
+
+  <!-- فورم البحث والفلاتر والترتيب (FR-20, FR-22) -->
+  <div class="hms-card p-4 mb-4">
+    <form method="get" action="{% url 'search_availability' %}" novalidate>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label for="s_ci" class="form-label">Check-in Date</label>
+          <input type="date" id="s_ci" name="check_in" value="{{ check_in }}" min="{{ today_iso }}" class="form-control hms-date-picker {% if errors.check_in %}is-invalid{% endif %}" required>
+          {% if errors.check_in %}<div class="invalid-feedback d-block">{{ errors.check_in }}</div>{% endif %}
+        </div>
+        <div class="col-md-3">
+          <label for="s_co" class="form-label">Check-out Date</label>
+          <input type="date" id="s_co" name="check_out" value="{{ check_out }}" min="{{ today_iso }}" class="form-control hms-date-picker {% if errors.check_out %}is-invalid{% endif %}" required>
+          {% if errors.check_out %}<div class="invalid-feedback d-block">{{ errors.check_out }}</div>{% endif %}
+        </div>
+        <div class="col-md-2">
+          <label for="s_guests" class="form-label">Guests</label>
+          <input type="number" id="s_guests" name="guests" value="{{ guests }}" min="1" max="10" class="form-control {% if errors.guests %}is-invalid{% endif %}" required>
+          {% if errors.guests %}<div class="invalid-feedback d-block">{{ errors.guests }}</div>{% endif %}
+        </div>
+        <div class="col-md-2">
+          <label for="s_type" class="form-label">Room Type</label>
+          <select id="s_type" name="room_type" class="form-select">
+            <option value="">All Types</option>
+            {% for rt in all_room_types %}
+              <option value="{{ rt.id }}" {% if room_type_id == rt.id|stringformat:'s' %}selected{% endif %}>{{ rt.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label for="s_max" class="form-label">Max Price (EGP)</label>
+          <input type="number" id="s_max" name="max_price" value="{{ max_price }}" min="0" step="100" placeholder="Any" class="form-control">
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-center mt-2">
+        <div class="col-md-4">
+          <label for="s_sort" class="form-label">Sort By</label>
+          <select id="s_sort" name="sort" class="form-select">
+            <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          </select>
+        </div>
+        <div class="col-md-8 text-md-end mt-4">
+          <button type="submit" class="btn btn-gold px-4"><i class="fas fa-search me-2"></i>Search Availability</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- عرض أقرب تواريخ متاحة لو مفيش غرف في الفترة المطلوبة -->
+  {% if searched and not errors and nearest_dates %}
+    <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <i class="fas fa-info-circle me-2"></i>
+        No rooms are available for your selected dates. Earliest availability for {{ nights }} night{{ nights|pluralize }}:
+        <strong>{{ nearest_dates.0|date:"d/m/Y" }} — {{ nearest_dates.1|date:"d/m/Y" }}</strong>
+      </div>
+      <a href="{% url 'search_availability' %}?check_in={{ nearest_dates.0|date:'Y-m-d' }}&check_out={{ nearest_dates.1|date:'Y-m-d' }}&guests={{ guests }}" class="btn btn-sm btn-gold">
+        Use These Dates
+      </a>
+    </div>
+  {% endif %}
+
+  <!-- نتائج البحث: كارت واحد لكل نوع غرفة -->
+  {% if searched and not errors %}
+    <div class="row g-4">
+      {% for item in results %}
+        <div class="col-md-6 col-lg-4">
+          <article class="hms-card hms-card-hover h-100 d-flex flex-column">
+            <div class="room-card-img-wrap">
+              <img src="{{ item.room_type.cover_image_url }}" alt="{{ item.room_type.name }}" width="600" height="400" loading="lazy">
+              {% if item.available_count > 1 %}
+                <span class="badge bg-success position-absolute top-0 end-0 m-3 px-3 py-2">{{ item.available_count }} {{ item.room_type.name }}s left</span>
+              {% elif item.available_count == 1 %}
+                <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2">Only 1 left!</span>
+              {% else %}
+                <span class="badge bg-danger position-absolute top-0 end-0 m-3 px-3 py-2">Sold out</span>
+              {% endif %}
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h2 class="h4 fw-bold mb-0">{{ item.room_type.name }}</h2>
+                <span class="fw-bold" style="color: var(--hms-gold);">{{ item.room_type.base_price }} EGP<small class="text-muted fw-normal">/night</small></span>
+              </div>
+              <p class="small text-muted mb-2">
+                <i class="fas fa-users me-1 text-warning"></i>Max {{ item.room_type.capacity }} Guest{{ item.room_type.capacity|pluralize }} • {{ nights }} Night{{ nights|pluralize }}
+              </p>
+              <p class="small text-muted mb-3">{{ item.room_type.description|truncatewords:16 }}</p>
+              <div class="p-2 rounded mb-3 small" style="background-color: var(--hms-surface-alt);">
+                <div class="d-flex justify-content-between"><span>Room ({{ nights }}x):</span><strong>{{ item.breakdown.room_total }} EGP</strong></div>
+                <div class="d-flex justify-content-between"><span>Total (incl. service &amp; tax):</span><strong style="color: var(--hms-gold);">{{ item.breakdown.total }} EGP</strong></div>
+              </div>
+              <div class="mt-auto d-flex gap-2">
+                <a href="{% url 'room_detail' item.room_type.slug %}" class="btn btn-outline-gold">Gallery</a>
+                {% if item.available_count > 0 %}
+                  <a href="{% url 'book_confirm' item.room_type.slug %}?check_in={{ check_in }}&check_out={{ check_out }}&guests={{ guests }}" class="btn btn-gold flex-grow-1">Book Now</a>
+                {% else %}
+                  <button type="button" class="btn btn-secondary flex-grow-1" disabled>Sold Out</button>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="hms-card p-5 text-center">
+            <i class="fas fa-bed fa-3x text-muted mb-3"></i>
+            <h2 class="h4">No Matching Room Types</h2>
+            <p class="text-muted mb-0">Try adjusting your guest count, room type, or maximum price filter.</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif not searched %}
+    <div class="hms-card p-5 text-center text-muted">
+      <i class="fas fa-calendar-alt fa-3x text-warning mb-3"></i>
+      <h2 class="h4">Select Your Stay Dates</h2>
+      <p class="mb-0">Enter your check-in date, check-out date, and number of guests above to view live availability.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

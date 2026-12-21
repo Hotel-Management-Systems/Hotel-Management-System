@@ -1,0 +1,88 @@
+[2026-12-21 20:19:31,302] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,317] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,330] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,343] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,358] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,373] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,389] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+[2026-12-21 20:19:31,408] ERROR django.security.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "E:\University\Level 3\Faculty Of IS & CS L3 S1\Web App Develop\Practical Web\HMS\.venv\Lib\site-packages\django\http\request.py", line 203, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.

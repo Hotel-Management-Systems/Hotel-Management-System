@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <span class="text-uppercase small fw-bold" style="color: var(--hms-gold);">Get In Touch</span>
+    <h1 class="display-6 fw-bold mt-1">Contact &amp; Location</h1>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="hms-card p-4 h-100">
+        <h2 class="h4 fw-bold mb-4">Hotel Information</h2>
+        <div class="mb-3 d-flex gap-3">
+          <i class="fas fa-map-marker-alt fa-lg text-warning mt-1"></i>
+          <div>
+            <div class="fw-semibold">Address</div>
+            <div class="text-muted small">{{ hotel_address }}</div>
+          </div>
+        </div>
+        <div class="mb-3 d-flex gap-3">
+          <i class="fas fa-phone fa-lg text-warning mt-1"></i>
+          <div>
+            <div class="fw-semibold">Phone</div>
+            <div class="text-muted small">{{ hotel_phone }}</div>
+          </div>
+        </div>
+        <div class="mb-3 d-flex gap-3">
+          <i class="fas fa-envelope fa-lg text-warning mt-1"></i>
+          <div>
+            <div class="fw-semibold">Email</div>
+            <div class="text-muted small">{{ hotel_email }}</div>
+          </div>
+        </div>
+        <div class="d-flex gap-3">
+          <i class="fas fa-clock fa-lg text-warning mt-1"></i>
+          <div>
+            <div class="fw-semibold">Working Hours</div>
+            <div class="text-muted small">{{ hotel_hours }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="hms-card overflow-hidden h-100" style="min-height: 360px;">
+        <!-- خريطة الموقع المدمجة (FR-3) -->
+        <iframe
+          title="Hotel Location Map"
+          width="100%"
+          height="100%"
+          style="border:0; min-height: 360px;"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=31.2100%2C30.0500%2C31.2350%2C30.0700&amp;layer=mapnik">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

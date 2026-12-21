@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}404 - Page Not Found | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="hms-card p-5 mx-auto" style="max-width: 560px;">
+    <i class="fas fa-compass fa-3x text-warning mb-3"></i>
+    <h1 class="display-5 fw-bold">404 — Page Not Found</h1>
+    <p class="text-muted mb-4">The page or room you are looking for could not be found.</p>
+    <a href="{% url 'home' %}" class="btn btn-gold">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

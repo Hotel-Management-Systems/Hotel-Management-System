@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Walk-in Booking | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 class="h2 fw-bold mb-1">Walk-in Reservation</h1>
+  <p class="text-muted mb-4">Create a front-desk booking for a guest without requiring an online account (FR-30, BR-14)</p>
+
+  <div class="row g-4">
+    <!-- الخطوة 1: البحث عن الغرف المتاحة والبحث عن النزيل -->
+    <div class="col-lg-5">
+      <div class="hms-card p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">1. Select Stay Dates</h2>
+        <form method="get">
+          <div class="mb-3">
+            <label for="wi_ci" class="form-label">Check-in Date</label>
+            <input type="date" id="wi_ci" name="check_in" value="{{ check_in }}" min="{{ today_iso }}" class="form-control hms-date-picker" required>
+          </div>
+          <div class="mb-3">
+            <label for="wi_co" class="form-label">Check-out Date</label>
+            <input type="date" id="wi_co" name="check_out" value="{{ check_out }}" min="{{ today_iso }}" class="form-control hms-date-picker" required>
+          </div>
+          <div class="mb-3">
+            <label for="wi_guests" class="form-label">Guests</label>
+            <input type="number" id="wi_guests" name="guests" value="{{ guests }}" min="1" max="10" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="wi_gq" class="form-label">Find Existing Guest (Name or Phone)</label>
+            <input type="text" id="wi_gq" name="guest_q" value="{{ search_guest_q }}" placeholder="Optional search..." class="form-control">
+          </div>
+          <button type="submit" class="btn btn-outline-gold w-100">Check Availability</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- الخطوة 2: اختيار الغرفة وبيانات النزيل -->
+    <div class="col-lg-7">
+      <div class="hms-card p-4">
+        <h2 class="h5 fw-bold mb-3">2. Guest &amp; Room Selection</h2>
+        {% if errors %}
+          <div class="alert alert-danger small">
+            {% for msg in errors.values %}<div>{{ msg }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% if available_by_type %}
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="check_in" value="{{ check_in }}">
+            <input type="hidden" name="check_out" value="{{ check_out }}">
+            <input type="hidden" name="guests" value="{{ guests }}">
+
+            <div class="mb-3">
+              <label for="wi_rt" class="form-label">Available Room Type</label>
+              <select id="wi_rt" name="room_type_id" class="form-select" required>
+                {% for item in available_by_type %}
+                  <option value="{{ item.room_type.id }}">{{ item.room_type.name }} — {{ item.room_type.base_price }} EGP/night ({{ item.count }} free)</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            {% if matched_guests %}
+              <div class="mb-3">
+                <label for="wi_ex_guest" class="form-label">Select Existing Guest (Optional)</label>
+                <select id="wi_ex_guest" name="existing_guest_id" class="form-select">
+                  <option value="">-- Or enter new guest below --</option>
+                  {% for g in matched_guests %}
+                    <option value="{{ g.id }}">{{ g.full_name }} ({{ g.phone }})</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="{{ guest_form.full_name.id_for_label }}" class="form-label">Guest Full Name</label>
+                <input type="text" name="full_name" id="{{ guest_form.full_name.id_for_label }}" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label for="{{ guest_form.phone.id_for_label }}" class="form-label">Phone Number</label>
+                <input type="text" name="phone" id="{{ guest_form.phone.id_for_label }}" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label for="{{ guest_form.id_number.id_for_label }}" class="form-label">ID / Passport Number</label>
+                <input type="text" name="id_number" id="{{ guest_form.id_number.id_for_label }}" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label for="{{ guest_form.email.id_for_label }}" class="form-label">Email (Optional)</label>
+                <input type="email" name="email" id="{{ guest_form.email.id_for_label }}" class="form-control">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100">Create Walk-in Reservation</button>
+          </form>
+        {% else %}
+          <p class="text-muted mb-0">Select valid check-in and check-out dates on the left to view available rooms.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Add Extra Charge | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="hms-card p-4 p-md-5 mx-auto" style="max-width: 560px;">
+    <h1 class="h3 fw-bold mb-1">Add Extra Charge</h1>
+    <p class="text-muted small mb-4">Reservation <strong>{{ reservation.reservation_no }}</strong> — {{ reservation.guest.full_name }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="service_id" class="form-label">Select Service</label>
+        <select id="service_id" name="service_id" class="form-select" onchange="fillServiceDetails(this)">
+          <option value="">-- Custom Charge --</option>
+          {% for s in services %}
+            <option value="{{ s.id }}" data-name="{{ s.name }}" data-price="{{ s.default_price }}">{{ s.name }} ({{ s.default_price }} EGP)</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="charge_desc" class="form-label">Description</label>
+        <input type="text" id="charge_desc" name="description" class="form-control" required>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <label for="charge_qty" class="form-label">Quantity</label>
+          <input type="number" id="charge_qty" name="quantity" value="1" min="1" class="form-control" required>
+        </div>
+        <div class="col-6">
+          <label for="charge_price" class="form-label">Unit Price (EGP)</label>
+          <input type="number" id="charge_price" name="unit_price" step="0.01" min="0.01" class="form-control" required>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-gold">Add Charge</button>
+        <a href="{% url 'staff_reservation_detail' reservation.reservation_no %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+// تعبئة الوصف والسعر تلقائياً عند اختيار خدمة من القائمة
+function fillServiceDetails(sel) {
+  const opt = sel.options[sel.selectedIndex];
+  if (opt && opt.value) {
+    document.getElementById('charge_desc').value = opt.getAttribute('data-name') || '';
+    document.getElementById('charge_price').value = opt.getAttribute('data-price') || '';
+  }
+}
+</script>
+{% endblock %}

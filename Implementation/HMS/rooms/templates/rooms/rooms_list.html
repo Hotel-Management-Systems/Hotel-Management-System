@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Rooms &amp; Suites | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+    <div>
+      <span class="text-uppercase small fw-bold" style="color: var(--hms-gold);">Our Collection</span>
+      <h1 class="display-6 fw-bold mb-0">Rooms &amp; Suites</h1>
+    </div>
+    <a href="{% url 'search_availability' %}" class="btn btn-gold"><i class="fas fa-calendar-check me-2"></i>Search by Dates</a>
+  </div>
+
+  <div class="row g-4">
+    {% for rt in room_types %}
+      <div class="col-md-6 col-lg-4">
+        <article class="hms-card hms-card-hover h-100 d-flex flex-column">
+          <div class="room-card-img-wrap">
+            <img src="{{ rt.cover_image_url }}" alt="{{ rt.name }}" width="600" height="400" loading="lazy">
+            <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 px-3 py-2">Max {{ rt.capacity }} Guest{{ rt.capacity|pluralize }}</span>
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-baseline mb-2">
+              <h2 class="h4 fw-bold mb-0">{{ rt.name }}</h2>
+              <span class="fw-bold" style="color: var(--hms-gold);">{{ rt.base_price }} EGP<small class="text-muted fw-normal">/night</small></span>
+            </div>
+            <p class="text-muted small mb-3">{{ rt.description }}</p>
+            <div class="d-flex flex-wrap gap-1 mb-4">
+              {% for am in rt.amenities.all %}
+                <span class="badge bg-secondary bg-opacity-10 text-body border small fw-normal">
+                  <i class="fas {{ am.icon_class }} me-1 text-warning"></i>{{ am.name }}
+                </span>
+              {% endfor %}
+            </div>
+            <div class="mt-auto d-flex gap-2">
+              <a href="{% url 'room_detail' rt.slug %}" class="btn btn-outline-gold flex-grow-1">Photos &amp; Details</a>
+              <a href="{% url 'search_availability' %}?room_type={{ rt.id }}" class="btn btn-gold flex-grow-1">Check Dates</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="hms-card p-5 text-center text-muted">No room types are currently active.</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

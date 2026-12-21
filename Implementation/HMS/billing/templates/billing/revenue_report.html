@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Revenue Report | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Daily Revenue Report</h1>
+      <p class="text-muted mb-0">Room revenue, extra charges, service charge, and tax per day (FR-51)</p>
+    </div>
+    <button type="button" onclick="window.print()" class="btn btn-outline-gold no-print"><i class="fas fa-print me-1"></i>Print Report</button>
+  </div>
+
+  <!-- فلتر الفترة الزمنية -->
+  <div class="hms-card p-3 mb-4 no-print">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label for="rep_start" class="form-label">From Date</label>
+        <input type="date" id="rep_start" name="start_date" value="{{ start_date }}" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label for="rep_end" class="form-label">To Date</label>
+        <input type="date" id="rep_end" name="end_date" value="{{ end_date }}" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-gold w-100">Generate Report</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- الرسم البياني للإيرادات باستخدام Chart.js -->
+  <div class="hms-card p-4 mb-4">
+    <h2 class="h5 fw-bold mb-3">Revenue Trend (EGP)</h2>
+    <canvas id="revenueChart" height="90"></canvas>
+  </div>
+
+  <!-- جدول الإيرادات اليومي -->
+  <div class="hms-card p-3">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th class="text-end">Room Revenue</th>
+            <th class="text-end">Extra Charges</th>
+            <th class="text-end">Service Charge</th>
+            <th class="text-end">Tax</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in daily_rows %}
+          <tr>
+            <td class="fw-semibold">{{ row.issue_date|date:"d/m/Y" }}</td>
+            <td class="text-end">{{ row.room_revenue|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ row.extra_revenue|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ row.service_revenue|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ row.tax_revenue|floatformat:2 }} EGP</td>
+            <td class="text-end fw-bold" style="color: var(--hms-gold);">{{ row.grand_total|floatformat:2 }} EGP</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No revenue records for this period.</td></tr>
+          {% endfor %}
+        </tbody>
+        {% if daily_rows %}
+        <tfoot class="fw-bold">
+          <tr>
+            <td>Period Total</td>
+            <td class="text-end">{{ totals.room_revenue|default:0|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ totals.extra_revenue|default:0|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ totals.service_revenue|default:0|floatformat:2 }} EGP</td>
+            <td class="text-end">{{ totals.tax_revenue|default:0|floatformat:2 }} EGP</td>
+            <td class="text-end" style="color: var(--hms-gold);">{{ totals.grand_total|default:0|floatformat:2 }} EGP</td>
+          </tr>
+        </tfoot>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+</div>
+
+{{ chart_labels|json_script:"rev-labels" }}
+{{ chart_values|json_script:"rev-values" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const labels = JSON.parse(document.getElementById('rev-labels').textContent || '[]');
+  const values = JSON.parse(document.getElementById('rev-values').textContent || '[]');
+  const ctx = document.getElementById('revenueChart');
+  if (ctx && typeof Chart !== 'undefined') {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Daily Revenue (EGP)',
+          data: values,
+          backgroundColor: 'rgba(212, 175, 55, 0.72)',
+          borderColor: '#d4af37',
+          borderWidth: 1,
+          borderRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

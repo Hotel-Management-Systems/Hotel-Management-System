@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Receptionist Dashboard | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Front Desk Dashboard</h1>
+      <p class="text-muted mb-0">Today: {{ today|date:"d/m/Y" }}</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{% url 'walk_in_booking' %}" class="btn btn-gold"><i class="fas fa-plus me-1"></i>Walk-in Booking</a>
+      <a href="{% url 'reception_reservations' %}" class="btn btn-outline-gold"><i class="fas fa-search me-1"></i>Find Reservation</a>
+    </div>
+  </div>
+
+  <!-- كروت الإحصائيات السريعة (FR-41) -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Today's Arrivals</div>
+        <div class="h2 fw-bold mb-0" style="color: var(--hms-gold);">{{ arrivals|length }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Today's Departures</div>
+        <div class="h2 fw-bold mb-0 text-primary">{{ departures|length }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">In-House Guests</div>
+        <div class="h2 fw-bold mb-0 text-info">{{ in_house|length }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Available Rooms Now</div>
+        <div class="h2 fw-bold mb-0 text-success">{{ available_rooms|length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- جدول الوصول اليوم -->
+    <div class="col-lg-6">
+      <div class="hms-card p-3 h-100">
+        <h2 class="h5 fw-bold mb-3">Today's Arrivals</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>Res #</th><th>Guest</th><th>Room</th><th class="text-end">Action</th></tr></thead>
+            <tbody>
+              {% for r in arrivals %}
+              <tr>
+                <td class="fw-semibold">{{ r.reservation_no }}</td>
+                <td>{{ r.guest.full_name }}</td>
+                <td>{{ r.room.room_number }} ({{ r.room.room_type.name }})</td>
+                <td class="text-end"><a href="{% url 'staff_reservation_detail' r.reservation_no %}" class="btn btn-sm btn-gold">Check-in</a></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="text-center text-muted py-3">No arrivals scheduled for today.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- جدول المغادرة اليوم -->
+    <div class="col-lg-6">
+      <div class="hms-card p-3 h-100">
+        <h2 class="h5 fw-bold mb-3">Today's Departures</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>Res #</th><th>Guest</th><th>Room</th><th class="text-end">Action</th></tr></thead>
+            <tbody>
+              {% for r in departures %}
+              <tr>
+                <td class="fw-semibold">{{ r.reservation_no }}</td>
+                <td>{{ r.guest.full_name }}</td>
+                <td>{{ r.room.room_number }} ({{ r.room.room_type.name }})</td>
+                <td class="text-end"><a href="{% url 'staff_reservation_detail' r.reservation_no %}" class="btn btn-sm btn-outline-primary">Check-out</a></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="text-center text-muted py-3">No departures scheduled for today.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

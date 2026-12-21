@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ room_type.name }} | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'rooms_list' %}">Rooms</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ room_type.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <!-- معرض الصور (6+ صور) مع نافذة تكبير Lightbox -->
+    <div class="col-lg-8">
+      <div class="hms-card p-3 mb-4">
+        <img id="mainGalleryImg" src="{{ room_type.cover_image_url }}" alt="{{ room_type.name }} Main View" width="1200" height="800" class="w-100 rounded-3 mb-3" style="max-height: 440px; object-fit: cover; cursor: zoom-in;" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+        <div class="row g-2">
+          {% for img in room_type.images.all %}
+            <div class="col-4 col-sm-2">
+              <img src="{{ img.url }}" alt="{{ img.alt_text|default:room_type.name }}" width="200" height="133" loading="lazy" class="w-100 rounded-2 gallery-thumb" style="height: 76px; object-fit: cover; cursor: pointer; border: 2px solid transparent;" onclick="selectGalleryImage('{{ img.url }}', '{{ img.alt_text|default:room_type.name }}', this)">
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="hms-card p-4">
+        <h1 class="h2 fw-bold mb-2">{{ room_type.name }}</h1>
+        <p class="text-muted mb-4">{{ room_type.description }}</p>
+        <h2 class="h5 fw-bold mb-3">Room Amenities</h2>
+        <div class="row g-2">
+          {% for am in room_type.amenities.all %}
+            <div class="col-sm-6 col-md-4">
+              <div class="p-2 rounded border d-flex align-items-center gap-2 small">
+                <i class="fas {{ am.icon_class }} text-warning"></i>
+                <span>{{ am.name }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- ملخص الحجز الثابت (Sticky Booking Summary) -->
+    <div class="col-lg-4">
+      <div class="hms-card p-4 position-sticky" style="top: 90px;">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="text-muted">Rate per night</span>
+          <span class="h3 fw-bold mb-0" style="color: var(--hms-gold);">{{ room_type.base_price }} EGP</span>
+        </div>
+        <p class="small text-muted mb-4">
+          <i class="fas fa-users me-2 text-warning"></i>Maximum Capacity: <strong>{{ room_type.capacity }} Guest{{ room_type.capacity|pluralize }}</strong>
+        </p>
+
+        <form method="get" action="{% url 'search_availability' %}">
+          <input type="hidden" name="room_type" value="{{ room_type.id }}">
+          <div class="mb-3">
+            <label for="detail_ci" class="form-label">Check-in Date</label>
+            <input type="date" id="detail_ci" name="check_in" class="form-control hms-date-picker" required>
+          </div>
+          <div class="mb-3">
+            <label for="detail_co" class="form-label">Check-out Date</label>
+            <input type="date" id="detail_co" name="check_out" class="form-control hms-date-picker" required>
+          </div>
+          <div class="mb-4">
+            <label for="detail_guests" class="form-label">Guests</label>
+            <input type="number" id="detail_guests" name="guests" min="1" max="{{ room_type.capacity }}" value="1" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-gold w-100 py-2">Check Availability &amp; Book</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تكبير الصور (Lightbox Modal) -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-white" id="lightboxTitle">{{ room_type.name }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center p-2">
+        <img id="lightboxImg" src="{{ room_type.cover_image_url }}" alt="{{ room_type.name }}" class="img-fluid rounded">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// تغيير الصورة الرئيسية وتحديث نافذة التكبير
+function selectGalleryImage(src, alt, thumbEl) {
+  const main = document.getElementById('mainGalleryImg');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbTitle = document.getElementById('lightboxTitle');
+  if (main) { main.src = src; main.alt = alt; }
+  if (lbImg) { lbImg.src = src; lbImg.alt = alt; }
+  if (lbTitle) { lbTitle.textContent = alt; }
+  document.querySelectorAll('.gallery-thumb').forEach(el => el.style.borderColor = 'transparent');
+  if (thumbEl) thumbEl.style.borderColor = 'var(--hms-gold)';
+}
+</script>
+{% endblock %}

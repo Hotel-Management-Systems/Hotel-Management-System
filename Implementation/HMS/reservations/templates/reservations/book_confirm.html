@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Confirm Booking | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="hms-card p-4">
+        <h1 class="h3 fw-bold mb-3">Review Your Stay</h1>
+        <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+          <img src="{{ room_type.cover_image_url }}" alt="{{ room_type.name }}" width="220" height="150" class="rounded-3 object-fit-cover">
+          <div>
+            <h2 class="h4 fw-bold mb-1">{{ room_type.name }}</h2>
+            <p class="text-muted small mb-2">{{ room_type.description }}</p>
+            <div class="small">
+              <span class="me-3"><i class="fas fa-users text-warning me-1"></i>{{ guests }} Guest{{ guests|pluralize }}</span>
+              <span><i class="fas fa-moon text-warning me-1"></i>{{ breakdown.nights }} Night{{ breakdown.nights|pluralize }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 p-3 rounded-3" style="background-color: var(--hms-surface-alt);">
+          <div class="col-sm-6">
+            <div class="small text-muted">Check-in</div>
+            <div class="fw-bold">{{ check_in|date:"d/m/Y" }} ({{ check_in_time_display }})</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-muted">Check-out</div>
+            <div class="fw-bold">{{ check_out|date:"d/m/Y" }} ({{ check_out_time_display }})</div>
+          </div>
+        </div>
+
+        <div class="alert alert-info mt-4 small mb-0">
+          <i class="fas fa-info-circle me-2"></i>
+          Free cancellation up to 24 hours before 2:00 PM on {{ check_in|date:"d/m/Y" }}. Later cancellations incur a 1-night fee ({{ room_type.base_price }} EGP). Payment is settled at the front desk.
+        </div>
+      </div>
+    </div>
+
+    <!-- تفصيل السعر قبل التأكيد (FR-23, BR-9) -->
+    <div class="col-lg-5">
+      <div class="hms-card p-4">
+        <h2 class="h4 fw-bold mb-3">Price Breakdown</h2>
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ breakdown.nights }} night{{ breakdown.nights|pluralize }} × {{ breakdown.price_per_night }} EGP</span>
+          <strong>{{ breakdown.room_total }} EGP</strong>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Extra Charges</span>
+          <strong>{{ breakdown.extra_total }} EGP</strong>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Service Charge ({{ breakdown.service_percent }}%)</span>
+          <strong>{{ breakdown.service_charge }} EGP</strong>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+          <span>Tax ({{ breakdown.tax_percent }}%)</span>
+          <strong>{{ breakdown.tax }} EGP</strong>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between align-items-baseline mb-4">
+          <span class="h5 fw-bold mb-0">Total</span>
+          <span class="h3 fw-bold mb-0" style="color: var(--hms-gold);">{{ breakdown.total }} EGP</span>
+        </div>
+
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="check_in" value="{{ check_in_iso }}">
+          <input type="hidden" name="check_out" value="{{ check_out_iso }}">
+          <input type="hidden" name="guests" value="{{ guests }}">
+          <button type="submit" class="btn btn-gold w-100 py-2 fs-5">Confirm Reservation</button>
+        </form>
+        <a href="{% url 'search_availability' %}?check_in={{ check_in_iso }}&check_out={{ check_out_iso }}&guests={{ guests }}" class="btn btn-outline-secondary w-100 mt-2">
+          Change Room
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

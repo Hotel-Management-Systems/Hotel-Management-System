@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Executive Dashboard</h1>
+      <p class="text-muted mb-0">Live hotel occupancy and revenue overview ({{ today|date:"d/m/Y" }})</p>
+    </div>
+    <a href="{% url 'revenue_report' %}" class="btn btn-gold"><i class="fas fa-chart-bar me-1"></i>Revenue Report</a>
+  </div>
+
+  <!-- مؤشرات الأداء اليومية للأدمن (FR-54) -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Today's Occupancy</div>
+        <div class="h2 fw-bold mb-0" style="color: var(--hms-gold);">{{ occupancy_rate }}%</div>
+        <small class="text-muted">{{ occupied_rooms }} / {{ total_active_rooms }} rooms</small>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Today's Revenue</div>
+        <div class="h2 fw-bold mb-0 text-success">{{ revenue_today }} EGP</div>
+        <small class="text-muted">Month: {{ total_revenue_month }} EGP</small>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Arrivals Today</div>
+        <div class="h2 fw-bold mb-0 text-primary">{{ arrivals_today }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="hms-card p-3">
+        <div class="text-muted small">Departures Today</div>
+        <div class="h2 fw-bold mb-0 text-info">{{ departures_today }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hms-card p-4">
+    <h2 class="h5 fw-bold mb-3">Recent Reservations</h2>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Res #</th><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th><th class="text-end">View</th></tr></thead>
+        <tbody>
+          {% for r in recent_reservations %}
+          <tr>
+            <td class="fw-bold">{{ r.reservation_no }}</td>
+            <td>{{ r.guest.full_name }}</td>
+            <td>{{ r.room.room_number }} ({{ r.room.room_type.name }})</td>
+            <td>{{ r.check_in|date:"d/m/Y" }} — {{ r.check_out|date:"d/m/Y" }}</td>
+            <td><span class="status-badge status-{{ r.status }}">{{ r.get_status_display }}</span></td>
+            <td class="text-end"><a href="{% url 'staff_reservation_detail' r.reservation_no %}" class="btn btn-sm btn-outline-gold">Open</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

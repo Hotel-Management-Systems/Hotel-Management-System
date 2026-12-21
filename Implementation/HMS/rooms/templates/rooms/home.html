@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ hotel_name }} | Luxury Nile Sanctuary{% endblock %}
+
+{% block content %}
+<!-- البانر الرئيسي مع سلايدر صور محلية وشريط بحث زجاجي (FR-1, FR-5) -->
+<section class="hms-hero">
+  <div class="hms-hero-slide active">
+    <img src="{% static 'img/hero/hero-1.webp' %}" alt="Aurelia Grand Hotel Exterior" width="1600" height="900">
+  </div>
+  <div class="hms-hero-slide">
+    <img src="{% static 'img/hero/hero-2.webp' %}" alt="Royal Nile Suites" width="1600" height="900" loading="lazy">
+  </div>
+  <div class="hms-hero-slide">
+    <img src="{% static 'img/hero/hero-3.webp' %}" alt="Bespoke Hospitality" width="1600" height="900" loading="lazy">
+  </div>
+  <div class="hms-hero-overlay"></div>
+
+  <div class="hms-hero-content">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark px-3 py-2 mb-3 text-uppercase fw-semibold">Cairo • Zamalek Waterfront</span>
+          <h1 class="display-4 fw-bold text-white mb-3">Timeless Elegance on the Banks of the Nile</h1>
+          <p class="lead text-light opacity-75 mb-4">
+            Experience bespoke Egyptian hospitality, marble suites, and curated dining in one sanctuary.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'rooms_list' %}" class="btn btn-gold btn-lg">Explore Suites</a>
+            <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg">Our Story</a>
+          </div>
+        </div>
+
+        <!-- شريط البحث السريع عن الغرف المتاحة (FR-5) -->
+        <div class="col-lg-5">
+          <div class="hms-glass-search">
+            <h2 class="h4 fw-bold mb-3"><i class="fas fa-calendar-alt text-warning me-2"></i>Check Availability</h2>
+            <form method="get" action="{% url 'search_availability' %}">
+              <div class="mb-3">
+                <label for="home_check_in" class="form-label">Check-in Date</label>
+                <input type="date" id="home_check_in" name="check_in" class="form-control hms-date-picker" required>
+              </div>
+              <div class="mb-3">
+                <label for="home_check_out" class="form-label">Check-out Date</label>
+                <input type="date" id="home_check_out" name="check_out" class="form-control hms-date-picker" required>
+              </div>
+              <div class="mb-3">
+                <label for="home_guests" class="form-label">Guests</label>
+                <select id="home_guests" name="guests" class="form-select">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-gold w-100 py-2">
+                <i class="fas fa-search me-2"></i>Search Available Rooms
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم الغرف والأجنحة (FR-2) -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="text-uppercase small fw-bold" style="color: var(--hms-gold);">Accommodations</span>
+      <h2 class="display-6 fw-bold mt-1">Rooms &amp; Suites</h2>
+      <p class="text-muted mx-auto" style="max-width: 600px;">Each room is crafted with Egyptian cotton, marble baths, and soundproof serenity.</p>
+    </div>
+
+    <div class="row g-4">
+      {% for rt in room_types %}
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="hms-card hms-card-hover h-100 d-flex flex-column">
+            <div class="room-card-img-wrap">
+              <img src="{{ rt.cover_image_url }}" alt="{{ rt.name }} Room" width="600" height="400" loading="lazy">
+              <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 px-3 py-2">
+                Up to {{ rt.capacity }} Guest{{ rt.capacity|pluralize }}
+              </span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="h4 fw-bold mb-0">{{ rt.name }}</h3>
+                <span class="fw-bold" style="color: var(--hms-gold);">{{ rt.base_price }} EGP<small class="text-muted fw-normal">/night</small></span>
+              </div>
+              <p class="text-muted small mb-3">{{ rt.description|truncatewords:20 }}</p>
+              <div class="d-flex flex-wrap gap-1 mb-4">
+                {% for am in rt.amenities.all|slice:":4" %}
+                  <span class="badge bg-secondary bg-opacity-10 text-body border small fw-normal">
+                    <i class="fas {{ am.icon_class }} me-1 text-warning"></i>{{ am.name }}
+                  </span>
+                {% endfor %}
+              </div>
+              <div class="mt-auto d-flex gap-2">
+                <a href="{% url 'room_detail' rt.slug %}" class="btn btn-outline-gold flex-grow-1">View Gallery</a>
+                <a href="{% url 'search_availability' %}?room_type={{ rt.id }}" class="btn btn-gold flex-grow-1">Book Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- شريط المرافق الفندقية -->
+<section class="py-5" style="background-color: var(--hms-surface-alt);">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="text-uppercase small fw-bold" style="color: var(--hms-gold);">Experiences</span>
+      <h2 class="display-6 fw-bold mt-1">Hotel Facilities</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="hms-card hms-card-hover overflow-hidden h-100">
+          <img src="{% static 'img/facilities/spa.webp' %}" alt="Aurelia Spa and Hammam" width="400" height="300" loading="lazy" class="w-100" style="height: 200px; object-fit: cover;">
+          <div class="p-3">
+            <h3 class="h5 fw-bold mb-1">Aurelia Spa &amp; Hammam</h3>
+            <p class="text-muted small mb-0">Traditional steam rituals and private massage suites.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="hms-card hms-card-hover overflow-hidden h-100">
+          <img src="{% static 'img/facilities/dining.webp' %}" alt="Le Nil Fine Dining" width="400" height="300" loading="lazy" class="w-100" style="height: 200px; object-fit: cover;">
+          <div class="p-3">
+            <h3 class="h5 fw-bold mb-1">Le Nil Fine Dining</h3>
+            <p class="text-muted small mb-0">Seasonal Mediterranean and Egyptian tasting menus.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="hms-card hms-card-hover overflow-hidden h-100">
+          <img src="{% static 'img/facilities/pool.webp' %}" alt="Infinity Rooftop Pool" width="400" height="300" loading="lazy" class="w-100" style="height: 200px; object-fit: cover;">
+          <div class="p-3">
+            <h3 class="h5 fw-bold mb-1">Infinity Rooftop Pool</h3>
+            <p class="text-muted small mb-0">Heated year-round with panoramic Cairo skyline views.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="hms-card hms-card-hover overflow-hidden h-100">
+          <img src="{% static 'img/facilities/concierge.webp' %}" alt="Private Concierge" width="400" height="300" loading="lazy" class="w-100" style="height: 200px; object-fit: cover;">
+          <div class="p-3">
+            <h3 class="h5 fw-bold mb-1">24/7 Concierge</h3>
+            <p class="text-muted small mb-0">Airport transfers, Nile felucca charters, and private tours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- آراء النزلاء -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="text-uppercase small fw-bold" style="color: var(--hms-gold);">Guest Stories</span>
+      <h2 class="display-6 fw-bold mt-1">Words from Our Guests</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="hms-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="{% static 'img/avatars/guest-1.webp' %}" alt="Nourhan Hamed avatar" width="56" height="56" loading="lazy" class="rounded-circle">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Nourhan Hamed</h4>
+              <small class="text-muted">Royal Nile Suite</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-0">"Seamless online booking, instant check-in, and unforgettable sunrise views over the Nile."</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="hms-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="{% static 'img/avatars/guest-2.webp' %}" alt="Karim Mostafa avatar" width="56" height="56" loading="lazy" class="rounded-circle">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Karim Mostafa</h4>
+              <small class="text-muted">Executive Double</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-0">"Transparent EGP pricing with clear service and tax breakdown before confirming."</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="hms-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="{% static 'img/avatars/guest-3.webp' %}" alt="Salma Tarek avatar" width="56" height="56" loading="lazy" class="rounded-circle">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Salma Tarek</h4>
+              <small class="text-muted">Deluxe Single</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-0">"Spotless rooms, warm front desk team, and effortless checkout experience."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

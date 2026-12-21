@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Manage Rooms | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Rooms Inventory</h1>
+      <p class="text-muted mb-0">Manage physical rooms, floors, and maintenance status (FR-16, FR-17)</p>
+    </div>
+    <a href="{% url 'admin_room_add' %}" class="btn btn-gold"><i class="fas fa-plus me-1"></i>Add Room</a>
+  </div>
+
+  <div class="hms-card p-3 p-md-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Room #</th>
+            <th>Type</th>
+            <th>Floor</th>
+            <th>Operational Status</th>
+            <th>Active</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for room in rooms %}
+          <tr>
+            <td class="fw-bold">{{ room.room_number }}</td>
+            <td>{{ room.room_type.name }}</td>
+            <td>Floor {{ room.floor }}</td>
+            <td><span class="status-badge status-{{ room.status }}">{{ room.get_status_display }}</span></td>
+            <td>
+              {% if room.is_active %}
+                <span class="status-badge status-active">Active</span>
+              {% else %}
+                <span class="status-badge status-disabled">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <a href="{% url 'admin_room_edit' room.id %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form method="post" action="{% url 'admin_room_toggle' room.id %}" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm {% if room.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+                    {% if room.is_active %}Deactivate{% else %}Activate{% endif %}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,223 @@
+{% extends "utils/base.html" %}
+{% load static %}
+{% block start %}
+<link rel="stylesheet" href="{% static 'home/css/user_profile.css' %}">
+<div class="user-profile-hero-bg">
+  <div class="user-profile-hero-card">
+    <div class="user-profile-avatar-section">
+      <form id="avatarUploadForm" enctype="multipart/form-data" style="display:inline;">
+        <div class="user-profile-avatar-container">
+          <img src="{% if user.hoteluser.profile_picture %}/media/{{ user.hoteluser.profile_picture }}{% else %}{% static 'img/default_profile.png' %}{% endif %}" alt="Profile" class="user-profile-avatar" id="userAvatarImg">
+          <input type="file" id="avatarFileInput" name="profile_picture" accept="image/*" style="display:none;">
+          <button type="button" class="avatar-edit-btn" id="avatarEditBtn"><i class="fas fa-camera"></i></button>
+        </div>
+      </form>
+      <div class="user-profile-info">
+        <div class="user-profile-name">{{ user.first_name }} {{ user.last_name }}</div>
+        <div class="user-profile-username">@{{ user.username }}</div>
+        <div class="user-profile-email">{{ user.email }}</div>
+        <div class="user-profile-badges">
+          <span class="badge badge-gold">Gold Member</span>
+        </div>
+      </div>
+    </div>
+    <div class="user-profile-edit-btn-section">
+      <button class="edit-profile-btn" id="editProfileBtn"><i class="fas fa-edit"></i> Edit Profile</button>
+    </div>
+  </div>
+</div>
+
+<div class="user-profile-tabs-container">
+  <div class="user-profile-tabs">
+    <button class="profile-tab active" data-tab="overview"><i class="fas fa-user"></i> Overview</button>
+    <button class="profile-tab" data-tab="bookings"><i class="fas fa-calendar-check"></i> Bookings</button>
+    <button class="profile-tab" data-tab="settings"><i class="fas fa-cog"></i> Settings</button>
+    <button class="profile-tab" data-tab="payments"><i class="fas fa-credit-card"></i> Payments</button>
+  </div>
+  <div class="user-profile-tab-content">
+    <!-- Overview Tab -->
+    <div class="tab-pane active" id="overview">
+      <div class="overview-columns">
+        <div class="overview-left">
+          <div class="card glass-card profile-info-card">
+            <div class="profile-info-header">
+              <div class="profile-info-icon">
+                <i class="fas fa-user-circle"></i>
+              </div>
+              <h4 class="card-title">Personal Information</h4>
+            </div>
+            <div class="profile-info-list">
+              <div class="info-row"><span class="info-label"><i class="fas fa-user"></i> Name</span> <span class="info-value">{{ user.first_name }} {{ user.last_name }}</span></div>
+              <div class="info-row"><span class="info-label"><i class="fas fa-user-tag"></i> Username</span> <span class="info-value">@{{ user.username }}</span></div>
+              <div class="info-row"><span class="info-label"><i class="fas fa-envelope"></i> Email</span> <span class="info-value">{{ user.email }}</span></div>
+              <div class="info-row"><span class="info-label"><i class="fas fa-phone"></i> Phone</span> <span class="info-value">{{ user.hoteluser.phone_number }}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="overview-right">
+          <div class="card glass-card">
+            <h4 class="card-title">Account Statistics</h4>
+            <ul class="stats-list">
+              <li><span>Total Bookings</span><span>12</span></li>
+              <li><span>Nights Stayed</span><span>34</span></li>
+              <li><span>Loyalty Points</span><span>2,500</span></li>
+              <li><span>Member Since</span><span>Jan 2022</span></li>
+            </ul>
+          </div>
+          <div class="card glass-card">
+            <h4 class="card-title">Recent Activity</h4>
+            <ul class="activity-list">
+              <li><i class="fas fa-calendar-check"></i> Booked "Hotel Paradise" <span class="activity-date">2 days ago</span></li>
+              <li><i class="fas fa-star"></i> Left a review <span class="activity-date">5 days ago</span></li>
+              <li><i class="fas fa-gift"></i> Earned 500 points <span class="activity-date">1 week ago</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bookings Tab -->
+    <div class="tab-pane" id="bookings">
+      <h4 class="card-title">Booking History</h4>
+      <div class="bookings-list">
+        {% if bookings and bookings.exists %}
+          {% for booking in bookings %}
+            <div class="booking-card">
+              <img src="{% if booking.hotel.hotel_images.first %}{{ booking.hotel.hotel_images.first.image.url }}{% else %}https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80{% endif %}" class="booking-hotel-img" alt="Hotel">
+              <div class="booking-info">
+                <div class="booking-hotel-name">{{ booking.hotel.hotel_name }}</div>
+                <div class="booking-location">{{ booking.hotel.hotel_location }}</div>
+                <div class="booking-dates">{{ booking.booking_start_date|date:'d M Y' }} - {{ booking.booking_end_date|date:'d M Y' }}</div>
+                <div class="booking-status status-{{ booking.computed_status }}" style="width:auto;min-width:0;align-self:flex-start;">
+                  {{ booking.computed_status|title }}
+                </div>
+                <div class="booking-amount">₹{{ booking.price|floatformat:0 }}</div>
+                <div class="booking-actions">
+                  <a href="{% url 'hotel_details' booking.hotel.hotel_slug %}" class="btn-action">View</a>
+                  <!-- <button class="btn-action">Invoice</button>
+                  <button class="btn-action">Review</button> -->
+                  {% if booking.computed_status == "upcoming" %}
+                    <a href="{% url 'cancel_booking' booking.id %}" class="btn-action btn-cancel" onclick="return confirm('Are you sure you want to cancel this booking?')">Cancel</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div style="text-align:center; color:var(--text-secondary); padding:2rem 0; font-size:1.1rem;">No bookings found yet. Book your first stay!</div>
+        {% endif %}
+      </div>
+    </div>
+    <!-- Settings Tab -->
+    <div class="tab-pane" id="settings">
+      <div class="card settings-form-card" style="border: 1px solid rgb(122, 121, 121);">
+        <div class="settings-form-header">
+          <span class="settings-form-icon"><i class="fas fa-user-cog"></i></span>
+          <h4 class="card-title">Edit Personal Information</h4>
+        </div>
+        <form class="modern-settings-form" method="POST" action="">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="settingsName"><i class="fas fa-user"></i> Name</label>
+            <input id="settingsName" name="name" type="text" value="{{ user.first_name }} {{ user.last_name }}">
+          </div>
+          <div class="form-group">
+            <label for="settingsUsername"><i class="fas fa-user-tag"></i> Username</label>
+            <input id="settingsUsername" name="username" type="text" value="{{ user.username }}">
+          </div>
+          <div class="form-group">
+            <label for="settingsPhone"><i class="fas fa-phone"></i> Phone</label>
+            <input id="settingsPhone" name="phone" type="text" value="{{ user.hoteluser.phone_number }}">
+          </div>
+          <div class="form-group">
+            <label for="settingsEmail"><i class="fas fa-envelope"></i> Email</label>
+            <div>
+            <input id="settingsEmail" name="email" type="email" value="{{ user.email }}" readonly>
+            <span class="readonly-lock" style="position: absolute;right: 38px;"><i class="fas fa-lock"></i></span>
+          </div>
+          </div>
+          <div class="form-divider"></div>
+          <button class="save-btn" type="submit"><i class="fas fa-save"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+    <!-- Payments Tab -->
+    <div class="tab-pane" id="payments">
+      <h4 class="card-title">Payment Methods</h4>
+      <div class="payments-list">
+        <div class="payment-card">
+          <i class="fas fa-credit-card"></i> **** 1234 &nbsp; <span class="payment-type">Visa</span>
+          <button class="btn-action">Remove</button>
+        </div>
+        <!-- More payment cards here -->
+        <button class="btn-action add-payment-btn"><i class="fas fa-plus"></i> Add New Payment Method</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// Tab switching logic
+const tabs = document.querySelectorAll('.profile-tab');
+const panes = document.querySelectorAll('.tab-pane');
+tabs.forEach(tab => {
+  tab.addEventListener('click', function() {
+    tabs.forEach(t => t.classList.remove('active'));
+    panes.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+// Activate tab based on URL fragment
+window.addEventListener('DOMContentLoaded', function() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const tabBtn = document.querySelector('.profile-tab[data-tab="' + hash + '"]');
+    if (tabBtn) tabBtn.click();
+  }
+});
+// Edit Profile button switches to Settings tab
+const editProfileBtn = document.getElementById('editProfileBtn');
+if (editProfileBtn) {
+  editProfileBtn.addEventListener('click', function() {
+    const settingsTab = document.querySelector('.profile-tab[data-tab="settings"]');
+    if (settingsTab) settingsTab.click();
+  });
+}
+
+// Avatar upload logic
+const avatarEditBtn = document.getElementById('avatarEditBtn');
+const avatarFileInput = document.getElementById('avatarFileInput');
+const avatarForm = document.getElementById('avatarUploadForm');
+const avatarImg = document.getElementById('userAvatarImg');
+
+avatarEditBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  avatarFileInput.click();
+});
+
+avatarFileInput.addEventListener('change', function() {
+  if (avatarFileInput.files.length > 0) {
+    const formData = new FormData();
+    formData.append('profile_picture', avatarFileInput.files[0]);
+    formData.append('ajax', '1');
+    fetch(window.location.pathname, {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+      },
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success && data.image_url) {
+        avatarImg.src = data.image_url + '?t=' + new Date().getTime();
+      } else if (data.error) {
+        alert(data.error);
+      }
+    })
+    .catch(() => alert('Upload failed.'));
+  }
+});
+</script>
+{% endblock %} 

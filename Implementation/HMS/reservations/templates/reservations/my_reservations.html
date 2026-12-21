@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}My Reservations | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h2 fw-bold mb-1">My Reservations</h1>
+      <p class="text-muted mb-0">View your upcoming, current, and past stays</p>
+    </div>
+    <a href="{% url 'search_availability' %}" class="btn btn-gold"><i class="fas fa-plus me-1"></i>New Reservation</a>
+  </div>
+
+  <!-- الحجوزات القادمة -->
+  <h2 class="h5 fw-bold mb-3">Upcoming Reservations</h2>
+  <div class="hms-card p-3 mb-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Reservation #</th>
+            <th>Room</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Rate / Night</th>
+            <th>Status</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for res in upcoming %}
+          <tr>
+            <td class="fw-bold">{{ res.reservation_no }}</td>
+            <td>{{ res.room.room_type.name }} (Room {{ res.room.room_number }})</td>
+            <td>{{ res.check_in|date:"d/m/Y" }}</td>
+            <td>{{ res.check_out|date:"d/m/Y" }}</td>
+            <td>{{ res.price_per_night }} EGP</td>
+            <td><span class="status-badge status-{{ res.status }}">{{ res.get_status_display }}</span></td>
+            <td class="text-end">
+              <a href="{% url 'cancel_reservation' res.reservation_no %}" class="btn btn-sm btn-outline-danger">Cancel</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-3">No upcoming reservations.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- الإقامات الحالية -->
+  <h2 class="h5 fw-bold mb-3">Current Stay</h2>
+  <div class="hms-card p-3 mb-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Reservation #</th>
+            <th>Room</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Rate / Night</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for res in current %}
+          <tr>
+            <td class="fw-bold">{{ res.reservation_no }}</td>
+            <td>{{ res.room.room_type.name }} (Room {{ res.room.room_number }})</td>
+            <td>{{ res.check_in|date:"d/m/Y" }}</td>
+            <td>{{ res.check_out|date:"d/m/Y" }}</td>
+            <td>{{ res.price_per_night }} EGP</td>
+            <td><span class="status-badge status-{{ res.status }}">{{ res.get_status_display }}</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-3">No active in-house stay.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- الحجوزات السابقة والملغاة -->
+  <h2 class="h5 fw-bold mb-3">Past &amp; Cancelled</h2>
+  <div class="hms-card p-3">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Reservation #</th>
+            <th>Room</th>
+            <th>Dates</th>
+            <th>Rate / Night</th>
+            <th>Cancel Fee</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for res in past %}
+          <tr>
+            <td class="fw-bold">{{ res.reservation_no }}</td>
+            <td>{{ res.room.room_type.name }} (Room {{ res.room.room_number }})</td>
+            <td>{{ res.check_in|date:"d/m/Y" }} — {{ res.check_out|date:"d/m/Y" }}</td>
+            <td>{{ res.price_per_night }} EGP</td>
+            <td>{% if res.cancel_fee > 0 %}{{ res.cancel_fee }} EGP{% else %}—{% endif %}</td>
+            <td><span class="status-badge status-{{ res.status }}">{{ res.get_status_display }}</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-3">No past or cancelled reservations.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

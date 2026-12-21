@@ -1,0 +1,32 @@
+<!-- تذييل الصفحة الموحد بمعلومات التواصل -->
+<footer class="hms-footer no-print">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-5">
+        <h5 class="text-white mb-2">{{ hotel_name }}</h5>
+        <p class="text-muted small mb-2">A sanctuary of timeless Nile elegance, bespoke hospitality, and refined comfort in the heart of Cairo.</p>
+        <p class="text-muted small mb-0"><i class="fas fa-clock me-2 text-warning"></i>{{ hotel_hours }} | Check-in {{ check_in_time_display }} • Check-out {{ check_out_time_display }}</p>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-white mb-2">Explore</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-1"><a href="{% url 'home' %}" class="text-muted">Home</a></li>
+          <li class="mb-1"><a href="{% url 'about' %}" class="text-muted">About Us</a></li>
+          <li class="mb-1"><a href="{% url 'rooms_list' %}" class="text-muted">Rooms &amp; Suites</a></li>
+          <li class="mb-1"><a href="{% url 'contact' %}" class="text-muted">Contact &amp; Location</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white mb-2">Concierge</h6>
+        <p class="text-muted small mb-1"><i class="fas fa-map-marker-alt me-2 text-warning"></i>{{ hotel_address }}</p>
+        <p class="text-muted small mb-1"><i class="fas fa-phone me-2 text-warning"></i>{{ hotel_phone }}</p>
+        <p class="text-muted small mb-0"><i class="fas fa-envelope me-2 text-warning"></i>{{ hotel_email }}</p>
+      </div>
+    </div>
+    <hr class="border-secondary my-3">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted">
+      <span>&copy; 2026 {{ hotel_name }} (HMS). All rights reserved.</span>
+      <span>Prices in EGP • Dates DD/MM/YYYY</span>
+    </div>
+  </div>
+</footer>

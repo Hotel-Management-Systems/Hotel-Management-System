@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}403 - Access Denied | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="hms-card p-5 mx-auto" style="max-width: 560px;">
+    <i class="fas fa-lock fa-3x text-warning mb-3"></i>
+    <h1 class="display-5 fw-bold">403 — Access Denied</h1>
+    <p class="text-muted mb-4">You do not have permission to view this page with your current role.</p>
+    <a href="{% url 'home' %}" class="btn btn-gold">Return to Home</a>
+  </div>
+</div>
+{% endblock %}

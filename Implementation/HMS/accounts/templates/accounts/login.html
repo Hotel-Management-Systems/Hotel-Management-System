@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign In | {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="hms-card p-4 p-md-5 mx-auto" style="max-width: 460px;">
+    <div class="text-center mb-4">
+      <i class="fas fa-key fa-2x text-warning mb-2"></i>
+      <h1 class="h3 fw-bold">Welcome Back</h1>
+      <p class="text-muted small">Sign in to your {{ hotel_name }} account</p>
+    </div>
+
+    {% if generic_error %}
+      <div class="alert alert-danger" role="alert">{{ generic_error }}</div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="mb-3">
+        <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label>
+        <input type="email" name="email" id="{{ form.email.id_for_label }}" value="{{ form.email.value|default:'' }}" class="form-control {% if form.email.errors %}is-invalid{% endif %}" required autofocus>
+        {% for err in form.email.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="mb-4">
+        <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+        <input type="password" name="password" id="{{ form.password.id_for_label }}" class="form-control {% if form.password.errors %}is-invalid{% endif %}" required>
+        {% for err in form.password.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
+      </div>
+      <button type="submit" class="btn btn-gold w-100">Sign In</button>
+    </form>
+
+    <hr class="my-4">
+    <p class="text-center text-muted small mb-0">
+      New to {{ hotel_name }}?
+      <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create Guest Account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
